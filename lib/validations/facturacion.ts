@@ -36,7 +36,8 @@ export const facturacionFormSchema = z.object({
   calle: z.string().min(1).max(200).trim(),
   nexterior: z.string().min(1).max(50).trim(),
   ninterior: z.string().max(50).trim().optional().default(""),
-  ncolonia: z.string().min(1).max(200).trim(),
+  // 2026-07-15: Colonia opcional — el SAT a veces emite constancia sin ese dato.
+  ncolonia: z.string().max(200).trim().optional().default(""),
   nentidad: z.string().min(1).max(200).trim(),
   nmunicipio: z.string().min(1).max(200).trim(),
   email: z.string().email("Correo electrónico no válido."),

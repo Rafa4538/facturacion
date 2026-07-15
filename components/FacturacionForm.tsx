@@ -324,8 +324,9 @@ export function FacturacionForm({ defaults }: Props) {
               {errorText(fe?.ninterior?.[0])}
             </div>
             <div>
+              {/* 2026-07-15: Etiqueta indica opcional (SAT puede omitir colonia en constancia). */}
               <label className={labelClass} htmlFor="ncolonia">
-                Colonia
+                Colonia (opcional)
               </label>
               <input
                 id="ncolonia"
